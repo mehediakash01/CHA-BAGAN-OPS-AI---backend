@@ -1,0 +1,163 @@
+{
+  "seed": 20261203,
+  "window": {
+    "start": "2026-12-03T02:00:00+06:00",
+    "end": "2026-12-03T02:05:00+06:00"
+  },
+  "scenarios": [
+    {
+      "id": "A",
+      "title": "Connection pool collapsed",
+      "file": "scenario-A.compact.json",
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "decisions": [
+        1,
+        2
+      ],
+      "counts": {
+        "request_observations": 30000,
+        "metric_series": 8,
+        "log_lines": 3,
+        "trace_spans": 5,
+        "config_revisions": 2
+      }
+    },
+    {
+      "id": "B",
+      "title": "Canary is failing",
+      "file": "scenario-B.compact.json",
+      "requirements": [
+        "R1",
+        "R3"
+      ],
+      "decisions": [
+        1
+      ],
+      "counts": {
+        "request_observations": 30000,
+        "metric_series": 8,
+        "log_lines": 1,
+        "trace_spans": 2,
+        "config_revisions": 1
+      }
+    },
+    {
+      "id": "C",
+      "title": "Mesh is shedding",
+      "file": "scenario-C.compact.json",
+      "requirements": [
+        "R1",
+        "R2"
+      ],
+      "decisions": [
+        1,
+        2
+      ],
+      "counts": {
+        "request_observations": 30000,
+        "metric_series": 5,
+        "log_lines": 1,
+        "trace_spans": 1,
+        "config_revisions": 1
+      }
+    },
+    {
+      "id": "D",
+      "title": "Retries amplified it",
+      "file": "scenario-D.compact.json",
+      "requirements": [
+        "R1",
+        "R3"
+      ],
+      "decisions": [
+        1
+      ],
+      "counts": {
+        "request_observations": 32400,
+        "metric_series": 5,
+        "log_lines": 1,
+        "trace_spans": 2,
+        "config_revisions": 1
+      }
+    },
+    {
+      "id": "E",
+      "title": "One pod crashed",
+      "file": "scenario-E.compact.json",
+      "requirements": [
+        "R3"
+      ],
+      "decisions": [
+        2
+      ],
+      "counts": {
+        "request_observations": 30000,
+        "metric_series": 6,
+        "log_lines": 1,
+        "trace_spans": 1,
+        "config_revisions": 0
+      }
+    },
+    {
+      "id": "F",
+      "title": "A human just changed it",
+      "file": "scenario-F.compact.json",
+      "requirements": [
+        "R4",
+        "R5"
+      ],
+      "decisions": [
+        3
+      ],
+      "counts": {
+        "request_observations": 30000,
+        "metric_series": 3,
+        "log_lines": 1,
+        "trace_spans": 2,
+        "config_revisions": 2
+      }
+    },
+    {
+      "id": "G",
+      "title": "A self-healing controller fights back",
+      "file": "scenario-G.compact.json",
+      "requirements": [
+        "R4",
+        "R5"
+      ],
+      "decisions": [
+        3
+      ],
+      "counts": {
+        "request_observations": 30000,
+        "metric_series": 4,
+        "log_lines": 2,
+        "trace_spans": 2,
+        "config_revisions": 1
+      }
+    },
+    {
+      "id": "H",
+      "title": "The remediation fails",
+      "file": "scenario-H.compact.json",
+      "requirements": [
+        "R5",
+        "R6"
+      ],
+      "decisions": [
+        3
+      ],
+      "counts": {
+        "request_observations": 30000,
+        "metric_series": 5,
+        "log_lines": 2,
+        "trace_spans": 2,
+        "config_revisions": 1
+      }
+    }
+  ]
+}

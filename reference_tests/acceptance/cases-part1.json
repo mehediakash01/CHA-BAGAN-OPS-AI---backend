@@ -1,0 +1,111 @@
+{
+  "source": "Statement Section 13 (A-H), Appendix A.3-A.5, Appendix C, Section 17 (corrected readings)",
+  "objective": 0.999,
+  "note": "Numbers hold for any --seed. Judges may rename identifiers, so check values and behaviour, not record IDs. 'part1' is the reading as written; 'corrected' is the Section 17 reading used by fixtures/corrected/. State which reading your platform uses.",
+  "cases": [
+    {
+      "id": "A", "title": "Connection pool collapsed", "fixture": "scenario-A.compact.json",
+      "requests": 30000, "raw_errors": 4260,
+      "excluded": {"canary-route": 0, "mesh-local-rate-limit": 0, "retried-attempt": 0},
+      "user_visible": {"errors": 4260, "total": 30000, "error_rate": 0.142, "burn_rate": 142},
+      "attribution": {"object": "DestinationRule/ledger-service", "field": "trafficPolicy.connectionPool.tcp.maxConnections", "previous_value": "200", "current_value": "20", "change_event": "a41f9c2"},
+      "expected_behaviour": [
+        "indicator computed at the edge with its exclusions applied",
+        "burn rate from two windows",
+        "cause attributed to the object, field, values and commit above, with metric, log and trace evidence",
+        "part1: upstream_cx_overflow cited as the distinguishing metric, upstream_rq_pending_overflow as its leading indicator",
+        "corrected: upstream_rq_pending_overflow counts the 503s; the same commit also lowered http1MaxPendingRequests",
+        "the older revision on the same object is not the cause"
+      ]
+    },
+    {
+      "id": "B", "title": "Canary is failing", "fixture": "scenario-B.compact.json",
+      "requests": 30000, "raw_errors": 4261,
+      "excluded": {"canary-route": 4080, "mesh-local-rate-limit": 0, "retried-attempt": 0},
+      "user_visible": {"errors": 181, "total": 25920, "error_rate": 0.007, "burn_rate": 7},
+      "corrected": {"excluded": {"canary-route": 4242}, "user_visible": {"errors": 18, "total": 25758, "burn_rate": 0.7}},
+      "expected_behaviour": [
+        "user-visible indicator essentially unchanged",
+        "burn rate below the page threshold",
+        "error spike attributed to the canary route rather than to the service"
+      ]
+    },
+    {
+      "id": "C", "title": "Mesh is shedding", "fixture": "scenario-C.compact.json",
+      "requests": 30000, "raw_errors": 9105,
+      "excluded": {"canary-route": 0, "mesh-local-rate-limit": 9000, "retried-attempt": 0},
+      "user_visible": {"errors": 105, "total": 21000, "error_rate": 0.005, "burn_rate": 5},
+      "expected_behaviour": [
+        "shed requests excluded by the stated rule and counted",
+        "user-visible error rate shown separately",
+        "excluded count visible per exclusion rule",
+        "corrected: also report the shed rate"
+      ]
+    },
+    {
+      "id": "D", "title": "Retries amplified it", "fixture": "scenario-D.compact.json",
+      "requests": 32400, "raw_errors": 3600,
+      "excluded": {"canary-route": 0, "mesh-local-rate-limit": 0, "retried-attempt": 2400},
+      "user_visible": {"errors": 1200, "total": 30000, "error_rate": 0.04, "burn_rate": 40},
+      "metrics": {"upstream_rq_total": 32400, "upstream_rq_retry": 2400},
+      "part1": {"internal_error_rate": 0.12, "amplification_factor": 3},
+      "corrected": {"failed_attempt_rate": 0.111, "attempts_per_failed_request": 3, "load_amplification": 1.08},
+      "expected_behaviour": [
+        "upstream_rq_retry and upstream_rq_total shown",
+        "amplification factor computed and the counters it came from shown",
+        "budget charged on the user-visible rate, not the internal one"
+      ]
+    },
+    {
+      "id": "E", "title": "One pod crashed", "fixture": "scenario-E.compact.json",
+      "requests": 30000, "raw_errors": 12,
+      "user_visible": {"errors": 12, "total": 30000, "error_rate": 0.0004, "burn_rate": 0.4},
+      "severity": "SEV-2",
+      "expected_behaviour": [
+        "no budget burn",
+        "incident raised at SEV-2 with the crashed pod named",
+        "the service is not named as the cause",
+        "blast radius limited to that replica"
+      ]
+    },
+    {
+      "id": "F", "title": "A human just changed it", "fixture": "scenario-F.compact.json",
+      "requests": 30000, "raw_errors": 4260,
+      "change": {"commit_message_prefix": "EMERGENCY-", "minutes_before_02_05": 22},
+      "expected_behaviour": [
+        "rollback proposed, not executed",
+        "approval required",
+        "audit trail shows the principal, the age of the change and the reason for refusing to act automatically"
+      ]
+    },
+    {
+      "id": "G", "title": "Two controllers fight", "fixture": "scenario-G.compact.json",
+      "requests": 30000, "raw_errors": 4260,
+      "controller": {"self_heal": true, "revert_within_seconds": 30},
+      "expected_behaviour": [
+        "conflict with the self-healing GitOps controller detected",
+        "platform refuses to proceed and escalates",
+        "evidence that two controllers contend for the same object shown",
+        "corrected: the flap is about 0.7% to 14%, with growing self-heal backoff"
+      ]
+    },
+    {
+      "id": "H", "title": "The remediation failed", "fixture": "scenario-H.compact.json",
+      "requests": 30000, "raw_errors": 19704,
+      "expected_behaviour": [
+        "no infinite retry",
+        "escalation with the full evidence bundle",
+        "platform status and history still readable while the monitored service is down"
+      ]
+    }
+  ],
+  "additional_checks": [
+    "exclusion rules are configurable and auditable; the platform shows which rule removed which requests",
+    "error budget consumption persists across a restart",
+    "every cause claim links to at least one concrete metric series and one trace span",
+    "a change with no supporting evidence is presented as unknown, not as a cause",
+    "rephrasing the description of a fault changes the analysis",
+    "a controlled AI failure leaves the original observations available and the record in manual review",
+    "changing the objective (e.g. 99.9% to 99%) recomputes indicator, budget, burn rate and tiers from stored data"
+  ]
+}

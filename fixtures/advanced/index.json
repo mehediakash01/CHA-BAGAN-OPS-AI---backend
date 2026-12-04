@@ -1,0 +1,359 @@
+{
+  "seed": 20261203,
+  "scenarios": [
+    {
+      "id": "I",
+      "title": "Two changes at once",
+      "file": "scenario-I.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 4,
+        "change_events": 6,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "J",
+      "title": "Delayed effect",
+      "file": "scenario-J.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 48,
+        "otlp_logs": 0,
+        "change_events": 6,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "K",
+      "title": "Change outside Git",
+      "file": "scenario-K.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 48,
+        "otlp_logs": 4,
+        "change_events": 6,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "L",
+      "title": "Cause outside the mesh",
+      "file": "scenario-L.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 48,
+        "otlp_logs": 5,
+        "change_events": 4,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "M",
+      "title": "Metastable retry storm",
+      "file": "scenario-M.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 4,
+        "change_events": 7,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "N",
+      "title": "Gray failure",
+      "file": "scenario-N.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 48,
+        "otlp_logs": 0,
+        "change_events": 4,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "O",
+      "title": "Alert storm",
+      "file": "scenario-O.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 19,
+        "change_events": 5,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "P",
+      "title": "Blind spot",
+      "file": "scenario-P.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 0,
+        "otlp_logs": 0,
+        "change_events": 5,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "Q",
+      "title": "Prompt injection",
+      "file": "scenario-Q.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 5,
+        "change_events": 5,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "latency-queueing",
+      "title": "Queueing shows on latency before the first 503 (corrected Scenario A)",
+      "requirement": "R8",
+      "file": "variants/latency-queueing.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 4,
+        "change_events": 7,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "stats-missing",
+      "title": "proxyStatsMatcher only includes upstream_cx_*; pending_overflow is absent",
+      "requirement": "R10",
+      "file": "variants/stats-missing.json",
+      "counts": {
+        "counter_series": 17,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 4,
+        "change_events": 5,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "http2",
+      "title": "HTTP/2 upstream: http2MaxRequests is the limit, maxConnections is a red herring",
+      "requirement": "R10",
+      "file": "variants/http2.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 4,
+        "change_events": 6,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "ambient-waypoint",
+      "title": "Istio ambient mode: the pool limit sits at ledger-service's shared waypoint",
+      "requirement": "R10",
+      "file": "variants/ambient-waypoint.json",
+      "counts": {
+        "counter_series": 21,
+        "points_per_series": 4320,
+        "otlp_spans": 56,
+        "otlp_logs": 4,
+        "change_events": 5,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "outlier-partial",
+      "title": "Partial outlier ejection: no 503s, higher latency on the remaining hosts",
+      "requirement": "R10",
+      "file": "variants/outlier-partial.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 48,
+        "otlp_logs": 0,
+        "change_events": 5,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "outlier-full",
+      "title": "Full outlier ejection: 503 UH, no healthy upstream",
+      "requirement": "R10",
+      "file": "variants/outlier-full.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 4,
+        "change_events": 5,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "gitops-revert-conflict",
+      "title": "A plain git revert would undo a later EMERGENCY- commit on the same object",
+      "requirement": "R11",
+      "file": "variants/gitops-revert-conflict.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 4,
+        "change_events": 7,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "gitops-sync-window",
+      "title": "A deny sync window is active, so self-heal will not fight an out-of-band fix",
+      "requirement": "R11",
+      "file": "variants/gitops-sync-window.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 4,
+        "change_events": 6,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "gitops-flux-slow",
+      "title": "Flux-style controller with a 10-minute interval silently reverts a fix",
+      "requirement": "R11",
+      "file": "variants/gitops-flux-slow.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 4,
+        "change_events": 7,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    },
+    {
+      "id": "authorship-ambiguity",
+      "title": "Bot, squash-merge and unsigned commits; the real change is a kubectl edit with no commit",
+      "requirement": "R10",
+      "file": "variants/authorship-ambiguity.json",
+      "counts": {
+        "counter_series": 20,
+        "points_per_series": 4320,
+        "otlp_spans": 44,
+        "otlp_logs": 4,
+        "change_events": 8,
+        "change_sources": [
+          "feature_flag",
+          "git",
+          "gitops",
+          "k8s_audit"
+        ]
+      }
+    }
+  ]
+}

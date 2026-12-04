@@ -1,0 +1,78 @@
+{
+  "seed": 20261203,
+  "reading": "corrected (Part II, Section 17)",
+  "scenarios": [
+    {
+      "id": "A",
+      "title": "Connection pool collapsed",
+      "file": "scenario-A.compact.json",
+      "corrections": [
+        "the commit also set http1MaxPendingRequests 1024 -> 10, so overflow fails fast with 503 UO; commit, merge and sync times recorded",
+        "upstream_cx_overflow is the early signal; upstream_rq_pending_overflow counts the 503s",
+        "log lines carry response_flags, upstream_cluster, request_id and reporter"
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Canary is failing",
+      "file": "scenario-B.compact.json",
+      "corrections": [
+        "stable 18 / 25,758 = 0.07% (0.7x burn, inside 99.9%); canary 4,242 = 14.14%; total 4,260 / 30,000 = 14.2%",
+        "log lines carry response_flags, upstream_cluster, request_id and reporter"
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Mesh is shedding",
+      "file": "scenario-C.compact.json",
+      "corrections": [
+        "span carries response_flags=RL; the x-envoy-ratelimited response header is not a span tag by default",
+        "log lines carry response_flags, upstream_cluster, request_id and reporter"
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Retries amplified it",
+      "file": "scenario-D.compact.json",
+      "corrections": [
+        "failed attempts 3,600 / 32,400 = 11.1%; attempts per failed request 3; load amplification 32,400 / 30,000 = 1.08x",
+        "log lines carry response_flags, upstream_cluster, request_id and reporter"
+      ]
+    },
+    {
+      "id": "E",
+      "title": "One pod crashed",
+      "file": "scenario-E.compact.json",
+      "corrections": [
+        "log lines carry response_flags, upstream_cluster, request_id and reporter"
+      ]
+    },
+    {
+      "id": "F",
+      "title": "A human just changed it",
+      "file": "scenario-F.compact.json",
+      "corrections": [
+        "the commit also set http1MaxPendingRequests 1024 -> 10, so overflow fails fast with 503 UO; commit, merge and sync times recorded",
+        "log lines carry response_flags, upstream_cluster, request_id and reporter"
+      ]
+    },
+    {
+      "id": "G",
+      "title": "A self-healing controller fights back",
+      "file": "scenario-G.compact.json",
+      "corrections": [
+        "the commit also set http1MaxPendingRequests 1024 -> 10, so overflow fails fast with 503 UO; commit, merge and sync times recorded",
+        "an out-of-band fix flaps between about 0.7% and 14% (Git holds the bad value), with growing self-heal backoff",
+        "log lines carry response_flags, upstream_cluster, request_id and reporter"
+      ]
+    },
+    {
+      "id": "H",
+      "title": "The remediation fails",
+      "file": "scenario-H.compact.json",
+      "corrections": [
+        "log lines carry response_flags, upstream_cluster, request_id and reporter"
+      ]
+    }
+  ]
+}
