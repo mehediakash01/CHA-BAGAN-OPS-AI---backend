@@ -6,8 +6,8 @@ from __future__ import annotations
 import hashlib
 import json
 from typing import Any, Iterator, Literal
-
 from fastapi import Depends, FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
@@ -288,6 +288,13 @@ def create_app(database_url: str | None = None, config_path: str | None = None,
                fixtures_dir: str | None = None) -> FastAPI:
     import os
     app = FastAPI(title="CHA-BAGAN OPS AI - backend", version="0.1.0")
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     app.state.engine = db.make_engine(
         database_url or os.environ.get("DATABASE_URL", "sqlite:///./cha_bagan.db"))
     app.state.cfg = load_config(config_path)

@@ -162,3 +162,38 @@ def test_history_events_is_append_only(client):
         ev.note = "tampered"
         with pytest.raises(AppendOnlyViolation):
             s.commit()
+
+def test_scenario_c_replays_and_creates_incident(client):
+    client.post("/admin/reset")
+    res = client.post("/scenarios/C/replay")
+    assert res.status_code == 200
+    body = res.json()
+    assert "id" in body
+    assert body["status"] in {
+        "DETECTED",
+        "ATTRIBUTING",
+        "ATTRIBUTED",
+        "AWAITING_APPROVAL",
+        "EXECUTING",
+        "VERIFYING",
+        "RESOLVED",
+        "ESCALATED",
+    }
+
+
+def test_scenario_e_replays_and_creates_incident(client):
+    client.post("/admin/reset")
+    res = client.post("/scenarios/E/replay")
+    assert res.status_code == 200
+    body = res.json()
+    assert "id" in body
+    assert body["status"] in {
+        "DETECTED",
+        "ATTRIBUTING",
+        "ATTRIBUTED",
+        "AWAITING_APPROVAL",
+        "EXECUTING",
+        "VERIFYING",
+        "RESOLVED",
+        "ESCALATED",
+    }
